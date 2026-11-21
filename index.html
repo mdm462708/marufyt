@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maruf Khan | Personal Portfolio</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B365D;      /* Deep Navy Blue */
+            --secondary: #00A8B5;    /* Subtle Teal Accent */
+            --gold: #FFBF00;         /* Accent Gold */
+            --dark: #0F172A;         /* Dark Slate */
+            --light: #F8FAFC;        /* Light Gray */
+            --white: #FFFFFF;
+            --text-dark: #334155;
+            --text-muted: #64748B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h3 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 168, 181, 0.2);
+            color: var(--secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            color: #94A3B8;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #008c96;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--secondary);
+            color: var(--white);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Profile Image */
+        .hero-image {
+            text-align: center;
+        }
+
+        .img-box {
+            position: relative;
+            width: 320px;
+            height: 380px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid var(--secondary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .info-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-list li {
+            font-size: 0.95rem;
+        }
+
+        .info-list strong {
+            color: var(--primary);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .skill-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Timeline (Experience & Education) */
+        .timeline {
+            position: relative;
+            border-left: 3px solid var(--secondary);
+            margin-left: 1rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.6rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 3px solid var(--white);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Certificate Section & Viewer */
+        .cert-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .cert-info h3 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .pdf-viewer-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+            text-align: center;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        /* Travel & Explore Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15,23,42,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.2rem;
+            color: var(--white);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            color: var(--white);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--secondary);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 168, 181, 0.1);
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #94A3B8;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container, .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .pdf-frame {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">MARUF <span>KHAN</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#travel">Travel</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h3>Hello, I'm</h3>
+                <h1>MARUF KHAN</h1>
+                <div class="badge"><i class="fas fa-map-marker-alt"></i> Manikganj, Bangladesh</div>
+                <p>Professional Office Assistant, Computer Operator & Data Entry Specialist with over 5 years of practical administrative experience. NSDA Level 3 Certified Computer Operator.</p>
+                
+                <div class="btn-group">
+                    <a href="Maruf_Khan_CV_OnePage.docx" download class="btn btn-primary"><i class="fas fa-download"></i> Download CV</a>
+                    <a href="https://wa.me/8801795190755" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Direct</a>
+                    <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="img-box">
+                    <img src="Passport-Style Portrait in Traditional Shirt.jpg" alt="Maruf Khan">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+            </div>
+            
+            <div class="about-grid">
+                <div class="card">
+                    <h3>Professional Biography</h3>
+                    <p style="margin-top: 1rem;">I am a dedicated Computer Operator and Administrative Support professional from Manikganj, Bangladesh. I specialize in front-desk office services, high-speed document formatting, electronic record-keeping, and processing online government e-services (Passport, BMET, e-TIN, etc.).</p>
+                    
+                    <ul class="info-list">
+                        <li><strong>Nationality:</strong> Bangladeshi</li>
+                        <li><strong>Location:</strong> Manikganj, Bangladesh</li>
+                        <li><strong>Languages:</strong> Bengali (Native), English (Working Ability)</li>
+                        <li><strong>Passport:</strong> Valid Bangladeshi Passport Available</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="background: var(--primary); color: var(--white);">
+                    <h3>Fast Facts</h3>
+                    <div style="margin-top: 1.5rem;">
+                        <h2 style="color: var(--secondary); font-size: 2.5rem;">5+ Years</h2>
+                        <p>Practical Computer & Office Experience</p>
+                        <br>
+                        <h4 style="color: var(--gold);">NSDA Certified</h4>
+                        <p>Computer Operation Level 3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" style="background: #F1F5F9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Competencies & Skills</h2>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4><i class="fas fa-desktop" style="color: var(--secondary);"></i> Computer Operation</h4>
+                    <p>Proficient in daily computer operations, file management, and IT troubleshooting.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fas fa-file-word" style="color: var(--secondary);"></i> Microsoft Word</h4>
+                    <p>Advanced document creation, layout design, composing, and official formatting.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fas fa-file-excel" style="color: var(--secondary);"></i> Microsoft Excel</h4>
+                    <p>Data entry, spreadsheet maintenance, formatting, and client record management.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <h4><i class="fas fa-keyboard" style="color: var(--secondary);"></i> Typing Proficiency</h4>
+                    <p>Fast and accurate typing capabilities in both Bengali and English scripts.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h4><i class="fas fa-globe" style="color: var(--secondary);"></i> Online Application Processing</h4>
+                    <p>Expert in handling Passport, BMET, e-TIN, Land-tax, and Police clearance applications.</p>
+                </div>
+
+                <div class="skill-card">
+                    <h4><i class="fas fa-print" style="color: var(--secondary);"></i> Printing & Archiving</h4>
+                    <p>Digital document printing, high-resolution scanning, photocopying, and record archiving.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Work Experience</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">01 January 2021 – 01 September 2026</div>
+                    <div class="timeline-title">Owner & Computer Operator</div>
+                    <div class="timeline-subtitle">Jeba Enterprise | Manikganj Sadar, Bangladesh</div>
+                    <ul style="padding-left: 1.2rem; color: var(--text-dark); font-size: 0.95rem;">
+                        <li>Managed full daily operations of computer services and office workflow.</li>
+                        <li>Handled front-desk customer service and routine administrative support.</li>
+                        <li>Typed, formatted, and composed official documents in Bengali and English.</li>
+                        <li>Maintained customer datasets, record books, and electronic archives using MS Word & Excel.</li>
+                        <li>Processed online public service applications including Passport, BMET, e-TIN, and Police clearance.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" style="background: #F1F5F9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Education & Professional Training</h2>
+            </div>
+            
+            <div class="about-grid">
+                <div class="card">
+                    <h3>Formal Education</h3>
+                    <div class="timeline" style="margin-top: 1.5rem;">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2026</div>
+                            <div class="timeline-title">Higher Secondary Certificate (HSC)</div>
+                            <div class="timeline-subtitle">Mahadebpur Union Government College | Humanities (GPA: 3.00/5.00)</div>
+                        </div>
+                        <div class="timeline-item" style="margin-bottom: 0;">
+                            <div class="timeline-date">2022</div>
+                            <div class="timeline-title">Secondary School Certificate (SSC)</div>
+                            <div class="timeline-subtitle">Khan Bahadur Awlad Hossain Khan High School | Humanities (GPA: 2.61/5.00)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Professional Training</h3>
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="color: var(--primary);">Computer Operation Level 3</h4>
+                        <p style="color: var(--secondary); font-weight: 600;">3 Months Course (2025)</p>
+                        <p style="margin-top: 0.5rem;">Technical Training Center (TTC), Manikganj, Bangladesh</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Comprehensive hands-on training in advanced computer operations, office productivity tools, and hardware maintenance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates">
+        <div class="container">
+            <div class="section-title">
+                <h2>Certifications</h2>
+            </div>
+            
+            <div class="cert-container">
+                <div class="cert-card">
+                    <div class="cert-info">
+                        <h3><i class="fas fa-award"></i> Computer Operation Level 3 Certification</h3>
+                        <p>Issuing Authority: <strong>National Skill Development Authority (NSDA), Bangladesh</strong></p>
+                        <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 0.4rem;">Validity: 01 June 2025 – 31 May 2030</p>
+                        <p style="font-size: 0.85rem; color: var(--gold); margin-top: 0.2rem;">Registration No: REG-ICT-CO-L3-012871</p>
+                    </div>
+                    <div>
+                        <a href="Certificate_Maruf Khan (1).pdf" download class="btn btn-primary" style="background: var(--gold); color: var(--dark); font-weight: 700;">
+                            <i class="fas fa-file-pdf"></i> Download Official Certificate (PDF)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="pdf-viewer-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <h4 style="color: var(--primary);"><i class="fas fa-file-alt"></i> NSDA Government Certificate Statement of Achievement</h4>
+                        <a href="Certificate_Maruf Khan (1).pdf" target="_blank" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); padding: 0.4rem 1rem; font-size: 0.85rem;">
+                            <i class="fas fa-external-link-alt"></i> Open Full PDF in New Tab
+                        </a>
+                    </div>
+                    <iframe src="Certificate_Maruf Khan (1).pdf" class="pdf-frame" title="NSDA Certificate PDF"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel & Explore Section (Bandarban Tour) -->
+    <section id="travel" style="background: #F1F5F9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Travel & Explore – Bandarban Tour</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Exploring the hills, forests, and natural beauty of Bandarban, Bangladesh</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('WhatsApp Image 2026-04-05 at 10.58.09 PM.jpeg')">
+                    <img src="WhatsApp Image 2026-04-05 at 10.58.09 PM.jpeg" alt="I Love Bandarban">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>I Love Bandarban Landmark</h4>
+                            <p style="font-size: 0.85rem;"><i class="fas fa-search-plus"></i> Click to enlarge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('WhatsApp Image 2026-04-05 at 10.58.47 PM.jpeg')">
+                    <img src="WhatsApp Image 2026-04-05 at 10.58.47 PM.jpeg" alt="Cloudy Sky and Hills">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Cloudy Sky & Hillside View</h4>
+                            <p style="font-size: 0.85rem;"><i class="fas fa-search-plus"></i> Click to enlarge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('WhatsApp Image 2026-04-05 at 10.58.55 PM.jpeg')">
+                    <img src="WhatsApp Image 2026-04-05 at 10.58.55 PM.jpeg" alt="Green Valley View">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Lush Green Mountain Valley</h4>
+                            <p style="font-size: 0.85rem;"><i class="fas fa-search-plus"></i> Click to enlarge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('WhatsApp Image 2026-04-05 at 11.00.49 PM.jpg')">
+                    <img src="WhatsApp Image 2026-04-05 at 11.00.49 PM.jpg" alt="Forest and Trees">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Forest & Canopy View</h4>
+                            <p style="font-size: 0.85rem;"><i class="fas fa-search-plus"></i> Click to enlarge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('WhatsApp Image 2026-04-05 at 11.00.56 PM.jpg')">
+                    <img src="WhatsApp Image 2026-04-05 at 11.00.56 PM.jpg" alt="Scenic Landscape">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Scenic Mountain Horizons</h4>
+                            <p style="font-size: 0.85rem;"><i class="fas fa-search-plus"></i> Click to enlarge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('WhatsApp Image 2026-04-05 at 11.01.34 PM.jpg')">
+                    <img src="WhatsApp Image 2026-04-05 at 11.01.34 PM.jpg" alt="Hill Forest Nature">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Bandarban Hill Woods</h4>
+                            <p style="font-size: 0.85rem;"><i class="fas fa-search-plus"></i> Click to enlarge</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" class="lightbox-content" src="" alt="Enlarged View">
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Information</h2>
+            </div>
+            
+            <div class="contact-grid">
+                <div>
+                    <h3>Get In Touch</h3>
+                    <p style="margin-bottom: 2rem; color: var(--text-muted);">Feel free to contact me for Office Assistant, Computer Operator, or Data Entry Specialist positions.</p>
+                    
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <strong>Phone</strong>
+                            <p><a href="tel:+8801795190755" style="color: inherit; text-decoration: none;">+880 1795-190755</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <strong>Email</strong>
+                            <p><a href="mailto:mdm462708@gmail.com" style="color: inherit; text-decoration: none;">mdm462708@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <strong>Location</strong>
+                            <p>Manikganj, Bangladesh</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Send Message</h3>
+                    <form style="margin-top: 1.5rem;" onsubmit="event.preventDefault(); alert('ধন্যবাদ! আপনার বার্তাটি পাঠানো হয়েছে।');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Maruf Khan. All Rights Reserved. | Portfolio Website</p>
+    </footer>
+
+    <!-- JavaScript for Lightbox -->
+    <script>
+        function openLightbox(imgSrc) {
+            document.getElementById('lightboxImg').src = imgSrc;
+            document.getElementById('lightboxModal').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>
